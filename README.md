@@ -7,7 +7,7 @@ Ein minimaler KI-Agent, der IT-Service-Tickets selbstständig liest und priorisi
 | Datei | Modell | Kosten | Geschwindigkeit |
 |---|---|---|---|
 | `ticket_agent.py` | Claude über die Anthropic API | wenige Cent | Sekunden |
-| `ticket_agent_ollama.py` | lokales Open-Weight-Modell (z. B. Qwen3) über Ollama | kostenlos | abhängig von der Hardware |
+| `ticket_agent_ollama_qwen.py` | lokales Open-Weight-Modell (z. B. Qwen3) über Ollama | kostenlos | abhängig von der Hardware |
 
 ## So funktioniert der Agent
 
@@ -31,7 +31,7 @@ python ticket_agent.py
 **Ollama-Variante:** [Ollama](https://ollama.com) installieren, dann:
 ```bash
 ollama pull qwen3:4b
-python ticket_agent_ollama.py
+python ticket_agent_ollama_qwen.py
 ```
 
 ## Erkenntnisse aus dem lokalen Test
