@@ -139,8 +139,8 @@ def gesamtauswertung(laeufe):
 
 def main():
     p = argparse.ArgumentParser(description="Evaluation des Ticket-Triage-Agenten")
-    p.add_argument("--agent", default="ticket_agent",
-                   help="Modulname des Agenten (Datei ohne .py), Standard: ticket_agent")
+    p.add_argument("--agent", default="ticket_agent_claude",
+                   help="Modulname des Agenten (Datei ohne .py), Standard: ticket_agent_claude")  
     p.add_argument("--tickets", default="test_tickets.json", help="Pfad zur Testdaten-Datei")
     p.add_argument("--prompt", choices=sorted(PROMPTS),
                    help="Prompt-Variante aus prompts.py (ohne Angabe: SYSTEM aus der Agenten-Datei)")
