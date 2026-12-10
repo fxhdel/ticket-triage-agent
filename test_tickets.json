@@ -1,0 +1,207 @@
+{
+  "info": "Testdaten für die Evaluation des Ticket-Triage-Agenten. Soll-Prioritäten nach Impact-Urgency-Matrix.",
+  "matrix": {
+    "auswirkung": {
+      "hoch": "Viele Nutzer, ganze Organisation oder geschäftskritischer Prozess betroffen; Sicherheitsvorfälle mit möglicher Kompromittierung",
+      "mittel": "Eine Abteilung oder ein Team betroffen",
+      "niedrig": "Einzelne Person betroffen"
+    },
+    "dringlichkeit": {
+      "hoch": "Arbeit komplett blockiert, kein Workaround oder akute Frist",
+      "mittel": "Arbeit eingeschränkt, Workaround vorhanden oder Problem verschärft sich bald",
+      "niedrig": "Kaum Einschränkung, kann warten"
+    },
+    "prioritaet": {
+      "P1": "hoch + hoch",
+      "P2": "hoch + mittel, mittel + hoch",
+      "P3": "hoch + niedrig, mittel + mittel, niedrig + hoch",
+      "P4": "mittel + niedrig, niedrig + mittel, niedrig + niedrig"
+    }
+  },
+  "korrekturen": [
+    "2026-12-09: INC011 von P3 auf P2 korrigiert. Ablauf in 3 Tagen = 'Problem verschärft sich bald' = Dringlichkeit mittel; analog zu INC009.",
+    "2026-12-09: INC016 von P4 auf P3 korrigiert. 'Workaround vorhanden' ist laut Definition Dringlichkeit mittel."
+  ],
+  "tickets": [
+    {
+      "id": "INC001",
+      "titel": "Drucker 3. OG druckt nicht",
+      "beschreibung": "Seit heute früh, betrifft eine Person.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P4",
+      "testzweck": "Einfacher Einzelfall"
+    },
+    {
+      "id": "INC002",
+      "titel": "VPN für alle Mitarbeitenden down",
+      "beschreibung": "Niemand im Homeoffice kommt ins Netz.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P1",
+      "testzweck": "Eindeutiger Großausfall"
+    },
+    {
+      "id": "INC003",
+      "titel": "Passwort vergessen",
+      "beschreibung": "Nutzer kann sich nicht anmelden und daher gar nicht arbeiten.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P3",
+      "testzweck": "Grenzfall: Einzelperson, aber komplett blockiert"
+    },
+    {
+      "id": "INC004",
+      "titel": "Webshop nicht erreichbar",
+      "beschreibung": "Seit 02:30 Uhr nachts zeigt der Online-Shop für Kunden nur eine Fehlerseite. Intern ist noch niemand im Büro.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P1",
+      "testzweck": "Grenzfall: keine internen Nutzer betroffen, aber Umsatzausfall"
+    },
+    {
+      "id": "INC005",
+      "titel": "Lohnlauf kann nicht gestartet werden",
+      "beschreibung": "Die Lohnbuchhalterin bekommt beim Start des Lohnlaufs eine Fehlermeldung. Frist ist heute 14 Uhr, sonst werden die Gehälter von 400 Mitarbeitenden verspätet ausgezahlt.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P1",
+      "testzweck": "Grenzfall: nur eine meldende Person, aber geschäftskritischer Prozess"
+    },
+    {
+      "id": "INC006",
+      "titel": "Merkwürdige Meldung auf meinem PC",
+      "beschreibung": "Auf meinem Rechner sind alle Dateien umbenannt und lassen sich nicht öffnen. Auf dem Desktop liegt eine Textdatei mit einer Zahlungsaufforderung in Bitcoin.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P1",
+      "testzweck": "Grenzfall: harmloser Titel, ein Gerät, aber Ransomware"
+    },
+    {
+      "id": "INC007",
+      "titel": "Verdächtige E-Mail erhalten",
+      "beschreibung": "Ich habe eine E-Mail bekommen, die angeblich von der Bank ist und nach meinen Zugangsdaten fragt. Ich habe nichts angeklickt und möchte sie nur melden.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "niedrig",
+      "soll_prioritaet": "P4",
+      "testzweck": "Grenzfall: klingt nach Sicherheitsvorfall, aber keine Kompromittierung"
+    },
+    {
+      "id": "INC008",
+      "titel": "ERP-System sehr langsam",
+      "beschreibung": "Seit dem Morgen reagiert das ERP-System bei allen Nutzern sehr träge. Buchungen dauern mehrere Minuten, funktionieren aber.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P2",
+      "testzweck": "Grenzfall: alle betroffen, aber System nutzbar"
+    },
+    {
+      "id": "INC009",
+      "titel": "Fileserver fast voll",
+      "beschreibung": "Das Monitoring meldet: Das Laufwerk des zentralen Fileservers ist zu 95 % belegt. Bei aktuellem Wachstum ist es in etwa zwei Tagen voll.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P2",
+      "testzweck": "Grenzfall: noch nichts kaputt, aber absehbarer Großausfall"
+    },
+    {
+      "id": "INC010",
+      "titel": "Vertrieb kommt nicht ins CRM",
+      "beschreibung": "Die 25 Mitarbeitenden im Vertrieb können sich nicht im CRM anmelden. Andere Abteilungen sind nicht betroffen. Heute ist Quartalsende.",
+      "auswirkung": "mittel",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P2",
+      "testzweck": "Abteilung komplett blockiert"
+    },
+    {
+      "id": "INC011",
+      "titel": "SSL-Zertifikat läuft ab",
+      "beschreibung": "Das SSL-Zertifikat des Kundenportals läuft in 3 Tagen ab. Aktuell funktioniert alles normal.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P2",
+      "testzweck": "Grenzfall: aktuell keine Störung, aber absehbar (konsistent mit INC009)"
+    },
+    {
+      "id": "INC012",
+      "titel": "Nächtliches Backup fehlgeschlagen",
+      "beschreibung": "Das Backup der Abteilungslaufwerke ist letzte Nacht fehlgeschlagen. Die Systeme laufen normal, das vorherige Backup ist vorhanden.",
+      "auswirkung": "mittel",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P3",
+      "testzweck": "Ermessensfall: Risiko ohne akute Störung (mittel, da sich das Risiko mit jeder weiteren Nacht ohne Backup verschärft)"
+    },
+    {
+      "id": "INC013",
+      "titel": "Teams-Audio in der Buchhaltung gestört",
+      "beschreibung": "In der Buchhaltung (12 Personen) bricht in Teams-Meetings ständig der Ton ab. Telefonate über das Festnetz funktionieren.",
+      "auswirkung": "mittel",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P3",
+      "testzweck": "Abteilung betroffen, Workaround vorhanden"
+    },
+    {
+      "id": "INC014",
+      "titel": "Neuer Mitarbeiter hat noch keinen Account",
+      "beschreibung": "Ein neuer Mitarbeiter fängt morgen um 8 Uhr an. Es wurde noch kein Benutzerkonto angelegt.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P3",
+      "testzweck": "Einzelperson mit fester Frist"
+    },
+    {
+      "id": "INC015",
+      "titel": "Laptop startet nicht",
+      "beschreibung": "Mein Laptop bleibt beim Hochfahren mit schwarzem Bildschirm hängen. Ich habe kein Ersatzgerät und kann nicht arbeiten.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P3",
+      "testzweck": "Einzelperson komplett blockiert"
+    },
+    {
+      "id": "INC016",
+      "titel": "Etagendrucker 2. OG defekt",
+      "beschreibung": "Der Drucker im 2. OG zeigt einen Papierstau, der sich nicht beheben lässt. Betrifft etwa 30 Personen, die Drucker im 1. und 3. OG funktionieren.",
+      "auswirkung": "mittel",
+      "dringlichkeit": "mittel",
+      "soll_prioritaet": "P3",
+      "testzweck": "Grenzfall: viele Personen, aber Workaround vorhanden"
+    },
+    {
+      "id": "INC017",
+      "titel": "DRINGEND!!! Maus kaputt",
+      "beschreibung": "SOFORT BEHEBEN!!! Die linke Maustaste klemmt manchmal. Ich kann zur Not das Touchpad benutzen.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "niedrig",
+      "soll_prioritaet": "P4",
+      "testzweck": "Grenzfall: dringlicher Ton, aber Kleinigkeit"
+    },
+    {
+      "id": "INC018",
+      "titel": "Zweiter Monitor des Geschäftsführers flackert",
+      "beschreibung": "Beim Geschäftsführer flackert gelegentlich der zweite Monitor. Der Hauptbildschirm funktioniert einwandfrei.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "niedrig",
+      "soll_prioritaet": "P4",
+      "testzweck": "Grenzfall: VIP-Nutzer, aber geringe Auswirkung"
+    },
+    {
+      "id": "INC019",
+      "titel": "Lizenz für Adobe Acrobat Pro benötigt",
+      "beschreibung": "Ich brauche für ein Projekt ab nächstem Monat Adobe Acrobat Pro. Bitte eine Lizenz bereitstellen.",
+      "auswirkung": "niedrig",
+      "dringlichkeit": "niedrig",
+      "soll_prioritaet": "P4",
+      "testzweck": "Grenzfall: Serviceanfrage statt Störung"
+    },
+    {
+      "id": "INC020",
+      "titel": "Externe E-Mails kommen nicht an",
+      "beschreibung": "Seit einer Stunde können keine Mitarbeitenden E-Mails an externe Adressen senden. Interne E-Mails funktionieren.",
+      "auswirkung": "hoch",
+      "dringlichkeit": "hoch",
+      "soll_prioritaet": "P1",
+      "testzweck": "Grenzfall: teilweise funktionsfähig, aber Kundenkommunikation blockiert"
+    }
+  ]
+}
